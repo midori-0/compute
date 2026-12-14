@@ -1,0 +1,14 @@
+['k1', 'k2', 'k3', 'k5', 'k6', 'k7', 'k9', 'k10', 'k11', 'k13', 'k14', 'k15', 'k17', 'k18', 'k19']
+[1, 4, 9, 25, 36, 49, 81, 100, 121, 169, 196, 225, 289, 324, 361] 1990
+[('k1', 1), ('k2', 4), ('k3', 9)]
+26 6 [1, 2, 3, 5, 6, 9]
+RuntimeError: dictionary changed size during iteration
+RuntimeError: dictionary changed size during iteration
+RuntimeError: Set changed size during iteration
+[-1] 15
+a b
+StopIteration
+[] []
+[('x', ['y']), ('z', [])]
+12 22 3 53 ['a', 'g0', 'g1'] {'a': 101} {'longer key 7': 2}
+{'a': 4, 'c': 1, 'b': 2, 'd': 1}

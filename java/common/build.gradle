@@ -1,0 +1,45 @@
+// Loader-independent Minecraft code, compiled against vanilla (Mojang mappings).
+
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev'
+}
+
+neoForge {
+    neoFormVersion = neo_form_version
+    // Tests may touch classes that refer to Minecraft's.
+    addModdingDependenciesTo(sourceSets.test)
+}
+
+configurations {
+    // Loader modules compile these sources and resources into their own jars.
+    commonJava { canBeResolved = false; canBeConsumed = true }
+    commonResources { canBeResolved = false; canBeConsumed = true }
+}
+
+artifacts {
+    commonJava sourceSets.main.java.sourceDirectories.singleFile
+    commonResources sourceSets.main.resources.sourceDirectories.singleFile
+}
+
+repositories {
+    // Mixin's annotations, for the client mixins both loaders compile from here.
+    maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+}
+
+dependencies {
+    compileOnly project(':bridge')
+    compileOnly 'net.fabricmc:sponge-mixin:0.15.5+mixin.0.8.7'
+
+    testImplementation project(':bridge')
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testRuntimeOnly 'org.slf4j:slf4j-simple:2.0.9'
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'compute.vm.binary', rootProject.hostVmBinary.asFile.absolutePath
+    testLogging { events 'failed', 'skipped'; exceptionFormat = 'full' }
+}

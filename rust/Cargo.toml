@@ -1,0 +1,18 @@
+[workspace]
+resolver = "3"
+members = ["compute-lang", "compute-protocol", "compute-vm"]
+
+[workspace.package]
+version = "0.1.0-alpha.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+compute-protocol = { path = "compute-protocol" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

@@ -1,0 +1,6 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+*.bat text eol=crlf
+gradlew text eol=lf
+*.py text eol=lf
+*.expected text eol=lf

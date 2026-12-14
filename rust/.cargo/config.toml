@@ -1,0 +1,28 @@
+# Align every jump target that isn't reached by falling through to 16 bytes.
+#
+# ComputePy's interpreter (compute-lang `execute_tiers`) jumps to a different handler for
+# every instruction. Unaligned, how well those handlers decode depends on where unrelated
+# code changes happen to place them: builds that execute the same instructions differed by
+# up to 17% on single benchmarks (loop_global 53.9-63.0 ms, objects 79.0-84.6 ms across
+# four versions); aligned, by at most 5%, and as fast or faster.
+# The binary grows by about 7%.
+#
+# Replicated dispatch, as in LuaJIT's interpreter (`ins_next` in vm_x64.dasc) and Lua 5.4's
+# `ljumptab.h`: with `-tail-dup-size=10`, LLVM's late tail duplication copies the 7-
+# instruction dispatch block (fetch, decode, jump through the opcode table) into every
+# handler, instead of each handler jumping back to one shared copy. Every handler then
+# has its own indirect jump, predicted on its own, and one taken jump fewer:
+# loop_global takes 13 branches per iteration instead of 23, and runs 14% faster (fib
+# 10%, objects 8%); the binary grows by under 1%. LLVM only does this when the dispatch
+# block is no successor of itself, so no opcode's handler may be empty (see `Op::Nop` in
+# `ins::lower`), and when the block has at most 10 instructions; check with
+# `objdump -d target/release/computepy | grep -cE 'jmp +r[a-z0-9]+$'` (about 400 indirect
+# jumps when replicated, under 300 when not).
+#
+# (`-C llvm-args` is stable; the options are LLVM's, so a toolchain whose LLVM drops one
+# would reject it at build time rather than miscompile.)
+[build]
+rustflags = [
+    "-C", "llvm-args=-align-all-nofallthru-blocks=4",
+    "-C", "llvm-args=-tail-dup-size=10",
+]

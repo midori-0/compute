@@ -1,0 +1,90 @@
+// Plain-Java bridge to the VM. Has no Minecraft dependency, so it can be tested on its own.
+
+plugins {
+    id 'java-library'
+}
+
+configurations {
+    // Loader modules compile these sources into their own jars.
+    commonJava { canBeResolved = false; canBeConsumed = true }
+}
+
+// The protocol's constants are defined once, in Rust. compute-protocol's tests write them to
+// constants.txt, and the Java classes holding them are generated from that file, so the two
+// sides can't disagree.
+def protocolConstants = rootProject.file('rust/compute-protocol/constants.txt')
+def generatedJava = layout.buildDirectory.dir('generated/sources/protocol/java')
+def generateProtocolConstants = tasks.register('generateProtocolConstants') {
+    description = "Generates the Java classes of compute-protocol's constants from constants.txt."
+    inputs.file(protocolConstants)
+    outputs.dir(generatedJava)
+    def docs = [
+        BridgeLayout: 'The layout of the shared-memory bridge file: the header page, then two message rings.\n' +
+            ' * compute-protocol\'s {@code header.rs} and {@code ring.rs} document each field.',
+        Messages: 'Message kinds, and limits on their payloads. compute-protocol\'s {@code msg.rs} documents\n' +
+            ' * each message. Payloads are encoded with {@link Values}.',
+        ScreenOps: 'The operations of a {@link Messages#SCREEN} update, which compute-protocol\'s\n' +
+            ' * {@code msg::screen} documents.',
+        LangKinds: 'The language service\'s highlighting and completion kinds, which compute-protocol\'s\n' +
+            ' * {@code msg::lang} documents.',
+    ]
+    doLast {
+        def classes = [:]
+        protocolConstants.eachLine { line ->
+            if (line.isBlank() || line.startsWith('#')) return
+            def (rust, java, value, type) = line.split(' ')
+            def (owner, field) = java.split('\\.')
+            classes.computeIfAbsent(owner) { [] } << [rust: rust, field: field, value: value, type: type]
+        }
+        def dir = generatedJava.get().dir('io/github/midori0/compute/bridge').asFile
+        dir.deleteDir()
+        dir.mkdirs()
+        classes.each { owner, fields ->
+            if (!docs.containsKey(owner)) throw new GradleException("No description for the generated class $owner")
+            def text = new StringBuilder()
+            text << "package io.github.midori0.compute.bridge;\n\n"
+            text << "/**\n * ${docs[owner]}\n *\n"
+            text << " * <p>Generated from compute-protocol's constants.txt: change the Rust definitions instead.\n */\n"
+            text << "public final class $owner {\n"
+            fields.each { f ->
+                text << "    /** {@code ${f.rust}} */\n"
+                text << "    public static final ${f.type} ${f.field} = ${f.value}${f.type == 'long' ? 'L' : ''};\n"
+            }
+            text << "\n    private $owner() {\n    }\n}\n"
+            new File(dir, "${owner}.java").text = text.toString()
+        }
+    }
+}
+sourceSets.main.java.srcDir(generateProtocolConstants)
+
+artifacts {
+    commonJava file('src/main/java')
+    commonJava(generatedJava) { builtBy generateProtocolConstants }
+}
+
+dependencies {
+    // Minecraft ships SLF4J at runtime.
+    compileOnly 'org.slf4j:slf4j-api:2.0.9'
+
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'org.slf4j:slf4j-api:2.0.9'
+    testRuntimeOnly 'org.slf4j:slf4j-simple:2.0.9'
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'compute.vm.binary', rootProject.hostVmBinary.asFile.absolutePath
+    testLogging { events 'failed', 'skipped'; exceptionFormat = 'full' }
+}
+
+// IPC latency & throughput benchmark: ./gradlew -Pcompute.bridgeOnly :bridge:benchmark
+tasks.register('benchmark', JavaExec) {
+    group = 'verification'
+    description = 'Measures round trips per second and latency between the JVM and the VM.'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'io.github.midori0.compute.bridge.BridgeBenchmark'
+    systemProperty 'compute.vm.binary', rootProject.hostVmBinary.asFile.absolutePath
+    if (!rootProject.prebuiltNatives) dependsOn rootProject.tasks.named('cargoBuildHost')
+}

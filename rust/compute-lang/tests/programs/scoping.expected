@@ -1,0 +1,11 @@
+global local global
+[0, 1, 2]
+[2, 2, 2]
+['a'] ['xx', 'yy']
+3
+UnboundLocalError
+14
+outer i
+bottom
+A B
+x, y. x, y!

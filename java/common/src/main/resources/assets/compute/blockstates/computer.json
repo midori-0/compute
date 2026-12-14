@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "compute:block/computer"
+    },
+    "facing=east": {
+      "model": "compute:block/computer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "compute:block/computer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "compute:block/computer",
+      "y": 270
+    }
+  }
+}

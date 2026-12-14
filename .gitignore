@@ -1,0 +1,35 @@
+# Gradle
+.gradle/
+build/
+out/
+
+# macOS
+.DS_Store
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+# Eclipse build output (not Rust's src/bin)
+bin/
+!rust/**/src/bin/
+
+# Minecraft dev runs
+run/
+run-client-test/
+runs/
+
+# Rust, including other target folders, such as one per checkout
+rust/target/
+rust/target-*/
+
+# Native VM binaries staged for packaging
+natives-out/
+
+# Python bytecode (from generating expected outputs with CPython)
+__pycache__/

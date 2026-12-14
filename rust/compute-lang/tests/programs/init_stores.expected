@@ -1,0 +1,11 @@
+[(0, 0), (1, -1), (2, -2), (3, -3), (4, -4)] True True
+a b
+AttributeError
+ab
+10 2 3
+7 7
+busy 5
+5 8 box:3
+1 2 100 200
+168890 30 [29000] 29000
+UnboundLocalError

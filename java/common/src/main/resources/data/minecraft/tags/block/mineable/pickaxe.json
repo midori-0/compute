@@ -1,0 +1,9 @@
+{
+  "values": [
+    "compute:computer",
+    "compute:disc_drive",
+    "compute:cable",
+    "compute:redstone_interface",
+    "compute:monitor"
+  ]
+}

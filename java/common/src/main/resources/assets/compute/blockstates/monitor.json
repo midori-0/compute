@@ -1,0 +1,852 @@
+{
+  "variants": {
+    "bottom=true,left=true,orientation=north_up,right=true,top=true": {
+      "model": "compute:block/monitor_tblr"
+    },
+    "bottom=true,left=true,orientation=east_up,right=true,top=true": {
+      "model": "compute:block/monitor_tblr",
+      "y": 90
+    },
+    "bottom=true,left=true,orientation=south_up,right=true,top=true": {
+      "model": "compute:block/monitor_tblr",
+      "y": 180
+    },
+    "bottom=true,left=true,orientation=west_up,right=true,top=true": {
+      "model": "compute:block/monitor_tblr",
+      "y": 270
+    },
+    "bottom=true,left=true,orientation=up_south,right=true,top=true": {
+      "model": "compute:block/monitor_tblr",
+      "x": 270
+    },
+    "bottom=true,left=true,orientation=up_west,right=true,top=true": {
+      "model": "compute:block/monitor_tblr",
+      "x": 270,
+      "y": 90
+    },
+    "bottom=true,left=true,orientation=up_north,right=true,top=true": {
+      "model": "compute:block/monitor_tblr",
+      "x": 270,
+      "y": 180
+    },
+    "bottom=true,left=true,orientation=up_east,right=true,top=true": {
+      "model": "compute:block/monitor_tblr",
+      "x": 270,
+      "y": 270
+    },
+    "bottom=true,left=true,orientation=down_north,right=true,top=true": {
+      "model": "compute:block/monitor_tblr",
+      "x": 90
+    },
+    "bottom=true,left=true,orientation=down_east,right=true,top=true": {
+      "model": "compute:block/monitor_tblr",
+      "x": 90,
+      "y": 90
+    },
+    "bottom=true,left=true,orientation=down_south,right=true,top=true": {
+      "model": "compute:block/monitor_tblr",
+      "x": 90,
+      "y": 180
+    },
+    "bottom=true,left=true,orientation=down_west,right=true,top=true": {
+      "model": "compute:block/monitor_tblr",
+      "x": 90,
+      "y": 270
+    },
+    "bottom=true,left=true,orientation=north_up,right=false,top=true": {
+      "model": "compute:block/monitor_tbl"
+    },
+    "bottom=true,left=true,orientation=east_up,right=false,top=true": {
+      "model": "compute:block/monitor_tbl",
+      "y": 90
+    },
+    "bottom=true,left=true,orientation=south_up,right=false,top=true": {
+      "model": "compute:block/monitor_tbl",
+      "y": 180
+    },
+    "bottom=true,left=true,orientation=west_up,right=false,top=true": {
+      "model": "compute:block/monitor_tbl",
+      "y": 270
+    },
+    "bottom=true,left=true,orientation=up_south,right=false,top=true": {
+      "model": "compute:block/monitor_tbl",
+      "x": 270
+    },
+    "bottom=true,left=true,orientation=up_west,right=false,top=true": {
+      "model": "compute:block/monitor_tbl",
+      "x": 270,
+      "y": 90
+    },
+    "bottom=true,left=true,orientation=up_north,right=false,top=true": {
+      "model": "compute:block/monitor_tbl",
+      "x": 270,
+      "y": 180
+    },
+    "bottom=true,left=true,orientation=up_east,right=false,top=true": {
+      "model": "compute:block/monitor_tbl",
+      "x": 270,
+      "y": 270
+    },
+    "bottom=true,left=true,orientation=down_north,right=false,top=true": {
+      "model": "compute:block/monitor_tbl",
+      "x": 90
+    },
+    "bottom=true,left=true,orientation=down_east,right=false,top=true": {
+      "model": "compute:block/monitor_tbl",
+      "x": 90,
+      "y": 90
+    },
+    "bottom=true,left=true,orientation=down_south,right=false,top=true": {
+      "model": "compute:block/monitor_tbl",
+      "x": 90,
+      "y": 180
+    },
+    "bottom=true,left=true,orientation=down_west,right=false,top=true": {
+      "model": "compute:block/monitor_tbl",
+      "x": 90,
+      "y": 270
+    },
+    "bottom=true,left=false,orientation=north_up,right=true,top=true": {
+      "model": "compute:block/monitor_tbr"
+    },
+    "bottom=true,left=false,orientation=east_up,right=true,top=true": {
+      "model": "compute:block/monitor_tbr",
+      "y": 90
+    },
+    "bottom=true,left=false,orientation=south_up,right=true,top=true": {
+      "model": "compute:block/monitor_tbr",
+      "y": 180
+    },
+    "bottom=true,left=false,orientation=west_up,right=true,top=true": {
+      "model": "compute:block/monitor_tbr",
+      "y": 270
+    },
+    "bottom=true,left=false,orientation=up_south,right=true,top=true": {
+      "model": "compute:block/monitor_tbr",
+      "x": 270
+    },
+    "bottom=true,left=false,orientation=up_west,right=true,top=true": {
+      "model": "compute:block/monitor_tbr",
+      "x": 270,
+      "y": 90
+    },
+    "bottom=true,left=false,orientation=up_north,right=true,top=true": {
+      "model": "compute:block/monitor_tbr",
+      "x": 270,
+      "y": 180
+    },
+    "bottom=true,left=false,orientation=up_east,right=true,top=true": {
+      "model": "compute:block/monitor_tbr",
+      "x": 270,
+      "y": 270
+    },
+    "bottom=true,left=false,orientation=down_north,right=true,top=true": {
+      "model": "compute:block/monitor_tbr",
+      "x": 90
+    },
+    "bottom=true,left=false,orientation=down_east,right=true,top=true": {
+      "model": "compute:block/monitor_tbr",
+      "x": 90,
+      "y": 90
+    },
+    "bottom=true,left=false,orientation=down_south,right=true,top=true": {
+      "model": "compute:block/monitor_tbr",
+      "x": 90,
+      "y": 180
+    },
+    "bottom=true,left=false,orientation=down_west,right=true,top=true": {
+      "model": "compute:block/monitor_tbr",
+      "x": 90,
+      "y": 270
+    },
+    "bottom=true,left=false,orientation=north_up,right=false,top=true": {
+      "model": "compute:block/monitor_tb"
+    },
+    "bottom=true,left=false,orientation=east_up,right=false,top=true": {
+      "model": "compute:block/monitor_tb",
+      "y": 90
+    },
+    "bottom=true,left=false,orientation=south_up,right=false,top=true": {
+      "model": "compute:block/monitor_tb",
+      "y": 180
+    },
+    "bottom=true,left=false,orientation=west_up,right=false,top=true": {
+      "model": "compute:block/monitor_tb",
+      "y": 270
+    },
+    "bottom=true,left=false,orientation=up_south,right=false,top=true": {
+      "model": "compute:block/monitor_tb",
+      "x": 270
+    },
+    "bottom=true,left=false,orientation=up_west,right=false,top=true": {
+      "model": "compute:block/monitor_tb",
+      "x": 270,
+      "y": 90
+    },
+    "bottom=true,left=false,orientation=up_north,right=false,top=true": {
+      "model": "compute:block/monitor_tb",
+      "x": 270,
+      "y": 180
+    },
+    "bottom=true,left=false,orientation=up_east,right=false,top=true": {
+      "model": "compute:block/monitor_tb",
+      "x": 270,
+      "y": 270
+    },
+    "bottom=true,left=false,orientation=down_north,right=false,top=true": {
+      "model": "compute:block/monitor_tb",
+      "x": 90
+    },
+    "bottom=true,left=false,orientation=down_east,right=false,top=true": {
+      "model": "compute:block/monitor_tb",
+      "x": 90,
+      "y": 90
+    },
+    "bottom=true,left=false,orientation=down_south,right=false,top=true": {
+      "model": "compute:block/monitor_tb",
+      "x": 90,
+      "y": 180
+    },
+    "bottom=true,left=false,orientation=down_west,right=false,top=true": {
+      "model": "compute:block/monitor_tb",
+      "x": 90,
+      "y": 270
+    },
+    "bottom=false,left=true,orientation=north_up,right=true,top=true": {
+      "model": "compute:block/monitor_tlr"
+    },
+    "bottom=false,left=true,orientation=east_up,right=true,top=true": {
+      "model": "compute:block/monitor_tlr",
+      "y": 90
+    },
+    "bottom=false,left=true,orientation=south_up,right=true,top=true": {
+      "model": "compute:block/monitor_tlr",
+      "y": 180
+    },
+    "bottom=false,left=true,orientation=west_up,right=true,top=true": {
+      "model": "compute:block/monitor_tlr",
+      "y": 270
+    },
+    "bottom=false,left=true,orientation=up_south,right=true,top=true": {
+      "model": "compute:block/monitor_tlr",
+      "x": 270
+    },
+    "bottom=false,left=true,orientation=up_west,right=true,top=true": {
+      "model": "compute:block/monitor_tlr",
+      "x": 270,
+      "y": 90
+    },
+    "bottom=false,left=true,orientation=up_north,right=true,top=true": {
+      "model": "compute:block/monitor_tlr",
+      "x": 270,
+      "y": 180
+    },
+    "bottom=false,left=true,orientation=up_east,right=true,top=true": {
+      "model": "compute:block/monitor_tlr",
+      "x": 270,
+      "y": 270
+    },
+    "bottom=false,left=true,orientation=down_north,right=true,top=true": {
+      "model": "compute:block/monitor_tlr",
+      "x": 90
+    },
+    "bottom=false,left=true,orientation=down_east,right=true,top=true": {
+      "model": "compute:block/monitor_tlr",
+      "x": 90,
+      "y": 90
+    },
+    "bottom=false,left=true,orientation=down_south,right=true,top=true": {
+      "model": "compute:block/monitor_tlr",
+      "x": 90,
+      "y": 180
+    },
+    "bottom=false,left=true,orientation=down_west,right=true,top=true": {
+      "model": "compute:block/monitor_tlr",
+      "x": 90,
+      "y": 270
+    },
+    "bottom=false,left=true,orientation=north_up,right=false,top=true": {
+      "model": "compute:block/monitor_tl"
+    },
+    "bottom=false,left=true,orientation=east_up,right=false,top=true": {
+      "model": "compute:block/monitor_tl",
+      "y": 90
+    },
+    "bottom=false,left=true,orientation=south_up,right=false,top=true": {
+      "model": "compute:block/monitor_tl",
+      "y": 180
+    },
+    "bottom=false,left=true,orientation=west_up,right=false,top=true": {
+      "model": "compute:block/monitor_tl",
+      "y": 270
+    },
+    "bottom=false,left=true,orientation=up_south,right=false,top=true": {
+      "model": "compute:block/monitor_tl",
+      "x": 270
+    },
+    "bottom=false,left=true,orientation=up_west,right=false,top=true": {
+      "model": "compute:block/monitor_tl",
+      "x": 270,
+      "y": 90
+    },
+    "bottom=false,left=true,orientation=up_north,right=false,top=true": {
+      "model": "compute:block/monitor_tl",
+      "x": 270,
+      "y": 180
+    },
+    "bottom=false,left=true,orientation=up_east,right=false,top=true": {
+      "model": "compute:block/monitor_tl",
+      "x": 270,
+      "y": 270
+    },
+    "bottom=false,left=true,orientation=down_north,right=false,top=true": {
+      "model": "compute:block/monitor_tl",
+      "x": 90
+    },
+    "bottom=false,left=true,orientation=down_east,right=false,top=true": {
+      "model": "compute:block/monitor_tl",
+      "x": 90,
+      "y": 90
+    },
+    "bottom=false,left=true,orientation=down_south,right=false,top=true": {
+      "model": "compute:block/monitor_tl",
+      "x": 90,
+      "y": 180
+    },
+    "bottom=false,left=true,orientation=down_west,right=false,top=true": {
+      "model": "compute:block/monitor_tl",
+      "x": 90,
+      "y": 270
+    },
+    "bottom=false,left=false,orientation=north_up,right=true,top=true": {
+      "model": "compute:block/monitor_tr"
+    },
+    "bottom=false,left=false,orientation=east_up,right=true,top=true": {
+      "model": "compute:block/monitor_tr",
+      "y": 90
+    },
+    "bottom=false,left=false,orientation=south_up,right=true,top=true": {
+      "model": "compute:block/monitor_tr",
+      "y": 180
+    },
+    "bottom=false,left=false,orientation=west_up,right=true,top=true": {
+      "model": "compute:block/monitor_tr",
+      "y": 270
+    },
+    "bottom=false,left=false,orientation=up_south,right=true,top=true": {
+      "model": "compute:block/monitor_tr",
+      "x": 270
+    },
+    "bottom=false,left=false,orientation=up_west,right=true,top=true": {
+      "model": "compute:block/monitor_tr",
+      "x": 270,
+      "y": 90
+    },
+    "bottom=false,left=false,orientation=up_north,right=true,top=true": {
+      "model": "compute:block/monitor_tr",
+      "x": 270,
+      "y": 180
+    },
+    "bottom=false,left=false,orientation=up_east,right=true,top=true": {
+      "model": "compute:block/monitor_tr",
+      "x": 270,
+      "y": 270
+    },
+    "bottom=false,left=false,orientation=down_north,right=true,top=true": {
+      "model": "compute:block/monitor_tr",
+      "x": 90
+    },
+    "bottom=false,left=false,orientation=down_east,right=true,top=true": {
+      "model": "compute:block/monitor_tr",
+      "x": 90,
+      "y": 90
+    },
+    "bottom=false,left=false,orientation=down_south,right=true,top=true": {
+      "model": "compute:block/monitor_tr",
+      "x": 90,
+      "y": 180
+    },
+    "bottom=false,left=false,orientation=down_west,right=true,top=true": {
+      "model": "compute:block/monitor_tr",
+      "x": 90,
+      "y": 270
+    },
+    "bottom=false,left=false,orientation=north_up,right=false,top=true": {
+      "model": "compute:block/monitor_t"
+    },
+    "bottom=false,left=false,orientation=east_up,right=false,top=true": {
+      "model": "compute:block/monitor_t",
+      "y": 90
+    },
+    "bottom=false,left=false,orientation=south_up,right=false,top=true": {
+      "model": "compute:block/monitor_t",
+      "y": 180
+    },
+    "bottom=false,left=false,orientation=west_up,right=false,top=true": {
+      "model": "compute:block/monitor_t",
+      "y": 270
+    },
+    "bottom=false,left=false,orientation=up_south,right=false,top=true": {
+      "model": "compute:block/monitor_t",
+      "x": 270
+    },
+    "bottom=false,left=false,orientation=up_west,right=false,top=true": {
+      "model": "compute:block/monitor_t",
+      "x": 270,
+      "y": 90
+    },
+    "bottom=false,left=false,orientation=up_north,right=false,top=true": {
+      "model": "compute:block/monitor_t",
+      "x": 270,
+      "y": 180
+    },
+    "bottom=false,left=false,orientation=up_east,right=false,top=true": {
+      "model": "compute:block/monitor_t",
+      "x": 270,
+      "y": 270
+    },
+    "bottom=false,left=false,orientation=down_north,right=false,top=true": {
+      "model": "compute:block/monitor_t",
+      "x": 90
+    },
+    "bottom=false,left=false,orientation=down_east,right=false,top=true": {
+      "model": "compute:block/monitor_t",
+      "x": 90,
+      "y": 90
+    },
+    "bottom=false,left=false,orientation=down_south,right=false,top=true": {
+      "model": "compute:block/monitor_t",
+      "x": 90,
+      "y": 180
+    },
+    "bottom=false,left=false,orientation=down_west,right=false,top=true": {
+      "model": "compute:block/monitor_t",
+      "x": 90,
+      "y": 270
+    },
+    "bottom=true,left=true,orientation=north_up,right=true,top=false": {
+      "model": "compute:block/monitor_blr"
+    },
+    "bottom=true,left=true,orientation=east_up,right=true,top=false": {
+      "model": "compute:block/monitor_blr",
+      "y": 90
+    },
+    "bottom=true,left=true,orientation=south_up,right=true,top=false": {
+      "model": "compute:block/monitor_blr",
+      "y": 180
+    },
+    "bottom=true,left=true,orientation=west_up,right=true,top=false": {
+      "model": "compute:block/monitor_blr",
+      "y": 270
+    },
+    "bottom=true,left=true,orientation=up_south,right=true,top=false": {
+      "model": "compute:block/monitor_blr",
+      "x": 270
+    },
+    "bottom=true,left=true,orientation=up_west,right=true,top=false": {
+      "model": "compute:block/monitor_blr",
+      "x": 270,
+      "y": 90
+    },
+    "bottom=true,left=true,orientation=up_north,right=true,top=false": {
+      "model": "compute:block/monitor_blr",
+      "x": 270,
+      "y": 180
+    },
+    "bottom=true,left=true,orientation=up_east,right=true,top=false": {
+      "model": "compute:block/monitor_blr",
+      "x": 270,
+      "y": 270
+    },
+    "bottom=true,left=true,orientation=down_north,right=true,top=false": {
+      "model": "compute:block/monitor_blr",
+      "x": 90
+    },
+    "bottom=true,left=true,orientation=down_east,right=true,top=false": {
+      "model": "compute:block/monitor_blr",
+      "x": 90,
+      "y": 90
+    },
+    "bottom=true,left=true,orientation=down_south,right=true,top=false": {
+      "model": "compute:block/monitor_blr",
+      "x": 90,
+      "y": 180
+    },
+    "bottom=true,left=true,orientation=down_west,right=true,top=false": {
+      "model": "compute:block/monitor_blr",
+      "x": 90,
+      "y": 270
+    },
+    "bottom=true,left=true,orientation=north_up,right=false,top=false": {
+      "model": "compute:block/monitor_bl"
+    },
+    "bottom=true,left=true,orientation=east_up,right=false,top=false": {
+      "model": "compute:block/monitor_bl",
+      "y": 90
+    },
+    "bottom=true,left=true,orientation=south_up,right=false,top=false": {
+      "model": "compute:block/monitor_bl",
+      "y": 180
+    },
+    "bottom=true,left=true,orientation=west_up,right=false,top=false": {
+      "model": "compute:block/monitor_bl",
+      "y": 270
+    },
+    "bottom=true,left=true,orientation=up_south,right=false,top=false": {
+      "model": "compute:block/monitor_bl",
+      "x": 270
+    },
+    "bottom=true,left=true,orientation=up_west,right=false,top=false": {
+      "model": "compute:block/monitor_bl",
+      "x": 270,
+      "y": 90
+    },
+    "bottom=true,left=true,orientation=up_north,right=false,top=false": {
+      "model": "compute:block/monitor_bl",
+      "x": 270,
+      "y": 180
+    },
+    "bottom=true,left=true,orientation=up_east,right=false,top=false": {
+      "model": "compute:block/monitor_bl",
+      "x": 270,
+      "y": 270
+    },
+    "bottom=true,left=true,orientation=down_north,right=false,top=false": {
+      "model": "compute:block/monitor_bl",
+      "x": 90
+    },
+    "bottom=true,left=true,orientation=down_east,right=false,top=false": {
+      "model": "compute:block/monitor_bl",
+      "x": 90,
+      "y": 90
+    },
+    "bottom=true,left=true,orientation=down_south,right=false,top=false": {
+      "model": "compute:block/monitor_bl",
+      "x": 90,
+      "y": 180
+    },
+    "bottom=true,left=true,orientation=down_west,right=false,top=false": {
+      "model": "compute:block/monitor_bl",
+      "x": 90,
+      "y": 270
+    },
+    "bottom=true,left=false,orientation=north_up,right=true,top=false": {
+      "model": "compute:block/monitor_br"
+    },
+    "bottom=true,left=false,orientation=east_up,right=true,top=false": {
+      "model": "compute:block/monitor_br",
+      "y": 90
+    },
+    "bottom=true,left=false,orientation=south_up,right=true,top=false": {
+      "model": "compute:block/monitor_br",
+      "y": 180
+    },
+    "bottom=true,left=false,orientation=west_up,right=true,top=false": {
+      "model": "compute:block/monitor_br",
+      "y": 270
+    },
+    "bottom=true,left=false,orientation=up_south,right=true,top=false": {
+      "model": "compute:block/monitor_br",
+      "x": 270
+    },
+    "bottom=true,left=false,orientation=up_west,right=true,top=false": {
+      "model": "compute:block/monitor_br",
+      "x": 270,
+      "y": 90
+    },
+    "bottom=true,left=false,orientation=up_north,right=true,top=false": {
+      "model": "compute:block/monitor_br",
+      "x": 270,
+      "y": 180
+    },
+    "bottom=true,left=false,orientation=up_east,right=true,top=false": {
+      "model": "compute:block/monitor_br",
+      "x": 270,
+      "y": 270
+    },
+    "bottom=true,left=false,orientation=down_north,right=true,top=false": {
+      "model": "compute:block/monitor_br",
+      "x": 90
+    },
+    "bottom=true,left=false,orientation=down_east,right=true,top=false": {
+      "model": "compute:block/monitor_br",
+      "x": 90,
+      "y": 90
+    },
+    "bottom=true,left=false,orientation=down_south,right=true,top=false": {
+      "model": "compute:block/monitor_br",
+      "x": 90,
+      "y": 180
+    },
+    "bottom=true,left=false,orientation=down_west,right=true,top=false": {
+      "model": "compute:block/monitor_br",
+      "x": 90,
+      "y": 270
+    },
+    "bottom=true,left=false,orientation=north_up,right=false,top=false": {
+      "model": "compute:block/monitor_b"
+    },
+    "bottom=true,left=false,orientation=east_up,right=false,top=false": {
+      "model": "compute:block/monitor_b",
+      "y": 90
+    },
+    "bottom=true,left=false,orientation=south_up,right=false,top=false": {
+      "model": "compute:block/monitor_b",
+      "y": 180
+    },
+    "bottom=true,left=false,orientation=west_up,right=false,top=false": {
+      "model": "compute:block/monitor_b",
+      "y": 270
+    },
+    "bottom=true,left=false,orientation=up_south,right=false,top=false": {
+      "model": "compute:block/monitor_b",
+      "x": 270
+    },
+    "bottom=true,left=false,orientation=up_west,right=false,top=false": {
+      "model": "compute:block/monitor_b",
+      "x": 270,
+      "y": 90
+    },
+    "bottom=true,left=false,orientation=up_north,right=false,top=false": {
+      "model": "compute:block/monitor_b",
+      "x": 270,
+      "y": 180
+    },
+    "bottom=true,left=false,orientation=up_east,right=false,top=false": {
+      "model": "compute:block/monitor_b",
+      "x": 270,
+      "y": 270
+    },
+    "bottom=true,left=false,orientation=down_north,right=false,top=false": {
+      "model": "compute:block/monitor_b",
+      "x": 90
+    },
+    "bottom=true,left=false,orientation=down_east,right=false,top=false": {
+      "model": "compute:block/monitor_b",
+      "x": 90,
+      "y": 90
+    },
+    "bottom=true,left=false,orientation=down_south,right=false,top=false": {
+      "model": "compute:block/monitor_b",
+      "x": 90,
+      "y": 180
+    },
+    "bottom=true,left=false,orientation=down_west,right=false,top=false": {
+      "model": "compute:block/monitor_b",
+      "x": 90,
+      "y": 270
+    },
+    "bottom=false,left=true,orientation=north_up,right=true,top=false": {
+      "model": "compute:block/monitor_lr"
+    },
+    "bottom=false,left=true,orientation=east_up,right=true,top=false": {
+      "model": "compute:block/monitor_lr",
+      "y": 90
+    },
+    "bottom=false,left=true,orientation=south_up,right=true,top=false": {
+      "model": "compute:block/monitor_lr",
+      "y": 180
+    },
+    "bottom=false,left=true,orientation=west_up,right=true,top=false": {
+      "model": "compute:block/monitor_lr",
+      "y": 270
+    },
+    "bottom=false,left=true,orientation=up_south,right=true,top=false": {
+      "model": "compute:block/monitor_lr",
+      "x": 270
+    },
+    "bottom=false,left=true,orientation=up_west,right=true,top=false": {
+      "model": "compute:block/monitor_lr",
+      "x": 270,
+      "y": 90
+    },
+    "bottom=false,left=true,orientation=up_north,right=true,top=false": {
+      "model": "compute:block/monitor_lr",
+      "x": 270,
+      "y": 180
+    },
+    "bottom=false,left=true,orientation=up_east,right=true,top=false": {
+      "model": "compute:block/monitor_lr",
+      "x": 270,
+      "y": 270
+    },
+    "bottom=false,left=true,orientation=down_north,right=true,top=false": {
+      "model": "compute:block/monitor_lr",
+      "x": 90
+    },
+    "bottom=false,left=true,orientation=down_east,right=true,top=false": {
+      "model": "compute:block/monitor_lr",
+      "x": 90,
+      "y": 90
+    },
+    "bottom=false,left=true,orientation=down_south,right=true,top=false": {
+      "model": "compute:block/monitor_lr",
+      "x": 90,
+      "y": 180
+    },
+    "bottom=false,left=true,orientation=down_west,right=true,top=false": {
+      "model": "compute:block/monitor_lr",
+      "x": 90,
+      "y": 270
+    },
+    "bottom=false,left=true,orientation=north_up,right=false,top=false": {
+      "model": "compute:block/monitor_l"
+    },
+    "bottom=false,left=true,orientation=east_up,right=false,top=false": {
+      "model": "compute:block/monitor_l",
+      "y": 90
+    },
+    "bottom=false,left=true,orientation=south_up,right=false,top=false": {
+      "model": "compute:block/monitor_l",
+      "y": 180
+    },
+    "bottom=false,left=true,orientation=west_up,right=false,top=false": {
+      "model": "compute:block/monitor_l",
+      "y": 270
+    },
+    "bottom=false,left=true,orientation=up_south,right=false,top=false": {
+      "model": "compute:block/monitor_l",
+      "x": 270
+    },
+    "bottom=false,left=true,orientation=up_west,right=false,top=false": {
+      "model": "compute:block/monitor_l",
+      "x": 270,
+      "y": 90
+    },
+    "bottom=false,left=true,orientation=up_north,right=false,top=false": {
+      "model": "compute:block/monitor_l",
+      "x": 270,
+      "y": 180
+    },
+    "bottom=false,left=true,orientation=up_east,right=false,top=false": {
+      "model": "compute:block/monitor_l",
+      "x": 270,
+      "y": 270
+    },
+    "bottom=false,left=true,orientation=down_north,right=false,top=false": {
+      "model": "compute:block/monitor_l",
+      "x": 90
+    },
+    "bottom=false,left=true,orientation=down_east,right=false,top=false": {
+      "model": "compute:block/monitor_l",
+      "x": 90,
+      "y": 90
+    },
+    "bottom=false,left=true,orientation=down_south,right=false,top=false": {
+      "model": "compute:block/monitor_l",
+      "x": 90,
+      "y": 180
+    },
+    "bottom=false,left=true,orientation=down_west,right=false,top=false": {
+      "model": "compute:block/monitor_l",
+      "x": 90,
+      "y": 270
+    },
+    "bottom=false,left=false,orientation=north_up,right=true,top=false": {
+      "model": "compute:block/monitor_r"
+    },
+    "bottom=false,left=false,orientation=east_up,right=true,top=false": {
+      "model": "compute:block/monitor_r",
+      "y": 90
+    },
+    "bottom=false,left=false,orientation=south_up,right=true,top=false": {
+      "model": "compute:block/monitor_r",
+      "y": 180
+    },
+    "bottom=false,left=false,orientation=west_up,right=true,top=false": {
+      "model": "compute:block/monitor_r",
+      "y": 270
+    },
+    "bottom=false,left=false,orientation=up_south,right=true,top=false": {
+      "model": "compute:block/monitor_r",
+      "x": 270
+    },
+    "bottom=false,left=false,orientation=up_west,right=true,top=false": {
+      "model": "compute:block/monitor_r",
+      "x": 270,
+      "y": 90
+    },
+    "bottom=false,left=false,orientation=up_north,right=true,top=false": {
+      "model": "compute:block/monitor_r",
+      "x": 270,
+      "y": 180
+    },
+    "bottom=false,left=false,orientation=up_east,right=true,top=false": {
+      "model": "compute:block/monitor_r",
+      "x": 270,
+      "y": 270
+    },
+    "bottom=false,left=false,orientation=down_north,right=true,top=false": {
+      "model": "compute:block/monitor_r",
+      "x": 90
+    },
+    "bottom=false,left=false,orientation=down_east,right=true,top=false": {
+      "model": "compute:block/monitor_r",
+      "x": 90,
+      "y": 90
+    },
+    "bottom=false,left=false,orientation=down_south,right=true,top=false": {
+      "model": "compute:block/monitor_r",
+      "x": 90,
+      "y": 180
+    },
+    "bottom=false,left=false,orientation=down_west,right=true,top=false": {
+      "model": "compute:block/monitor_r",
+      "x": 90,
+      "y": 270
+    },
+    "bottom=false,left=false,orientation=north_up,right=false,top=false": {
+      "model": "compute:block/monitor_inner"
+    },
+    "bottom=false,left=false,orientation=east_up,right=false,top=false": {
+      "model": "compute:block/monitor_inner",
+      "y": 90
+    },
+    "bottom=false,left=false,orientation=south_up,right=false,top=false": {
+      "model": "compute:block/monitor_inner",
+      "y": 180
+    },
+    "bottom=false,left=false,orientation=west_up,right=false,top=false": {
+      "model": "compute:block/monitor_inner",
+      "y": 270
+    },
+    "bottom=false,left=false,orientation=up_south,right=false,top=false": {
+      "model": "compute:block/monitor_inner",
+      "x": 270
+    },
+    "bottom=false,left=false,orientation=up_west,right=false,top=false": {
+      "model": "compute:block/monitor_inner",
+      "x": 270,
+      "y": 90
+    },
+    "bottom=false,left=false,orientation=up_north,right=false,top=false": {
+      "model": "compute:block/monitor_inner",
+      "x": 270,
+      "y": 180
+    },
+    "bottom=false,left=false,orientation=up_east,right=false,top=false": {
+      "model": "compute:block/monitor_inner",
+      "x": 270,
+      "y": 270
+    },
+    "bottom=false,left=false,orientation=down_north,right=false,top=false": {
+      "model": "compute:block/monitor_inner",
+      "x": 90
+    },
+    "bottom=false,left=false,orientation=down_east,right=false,top=false": {
+      "model": "compute:block/monitor_inner",
+      "x": 90,
+      "y": 90
+    },
+    "bottom=false,left=false,orientation=down_south,right=false,top=false": {
+      "model": "compute:block/monitor_inner",
+      "x": 90,
+      "y": 180
+    },
+    "bottom=false,left=false,orientation=down_west,right=false,top=false": {
+      "model": "compute:block/monitor_inner",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

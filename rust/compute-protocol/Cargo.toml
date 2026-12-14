@@ -1,0 +1,8 @@
+[package]
+name = "compute-protocol"
+description = "Shared-memory layout shared by the Compute VM and the Minecraft bridge"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true

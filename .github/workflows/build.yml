@@ -1,0 +1,139 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust-lint:
+    name: Rust lint
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+      - run: cargo fmt --all --check
+      - run: cargo clippy --all-targets -- -D warnings
+
+  vm:
+    name: VM (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: linux-x86_64,   os: ubuntu-latest,    target: x86_64-unknown-linux-gnu,  exe: compute-vm,     test: true }
+          - { platform: linux-aarch64,  os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu, exe: compute-vm,     test: true }
+          - { platform: windows-x86_64, os: windows-latest,   target: x86_64-pc-windows-msvc,    exe: compute-vm.exe, test: true }
+          - { platform: macos-aarch64,  os: macos-latest,     target: aarch64-apple-darwin,      exe: compute-vm,     test: true }
+          - { platform: macos-x86_64,   os: macos-latest,     target: x86_64-apple-darwin,       exe: compute-vm,     test: false }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --target ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+          key: ${{ matrix.target }}
+      - name: Test
+        if: matrix.test
+        working-directory: rust
+        run: cargo test --target ${{ matrix.target }}
+      - name: Build
+        working-directory: rust
+        run: cargo build --release -p compute-vm --target ${{ matrix.target }}
+      - name: Stage binary
+        run: |
+          mkdir -p natives-out/${{ matrix.platform }}
+          cp rust/target/${{ matrix.target }}/release/${{ matrix.exe }} natives-out/${{ matrix.platform }}/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: natives-${{ matrix.platform }}
+          path: natives-out
+          if-no-files-found: error
+
+  mod:
+    name: Mod jars
+    needs: vm
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: natives-*
+          path: natives-out
+          merge-multiple: true
+      - name: Restore executable bits
+        run: chmod +x natives-out/*/compute-vm* && ls -R natives-out
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build and test
+        run: ./gradlew build -Pcompute.prebuiltNatives --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compute-mod-jars
+          path: |
+            java/fabric/build/libs/*.jar
+            java/neoforge/build/libs/*.jar
+          if-no-files-found: error
+
+  smoke:
+    name: Server smoke test (${{ matrix.loader }})
+    needs: vm
+    strategy:
+      fail-fast: false
+      matrix:
+        loader: [fabric, neoforge]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: natives-*
+          path: natives-out
+          merge-multiple: true
+      - run: chmod +x natives-out/*/compute-vm*
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Accept EULA for the dev server
+        run: mkdir -p java/${{ matrix.loader }}/run && echo "eula=true" > java/${{ matrix.loader }}/run/eula.txt
+      - name: Start the server, wait for the VM handshake, then stop
+        env:
+          COMPUTE_SMOKE_TEST: "1"
+        run: timeout 900 ./gradlew :${{ matrix.loader }}:runServer -Pcompute.prebuiltNatives --stacktrace
+      - name: Check the result
+        run: |
+          log=java/${{ matrix.loader }}/run/logs/latest.log
+          grep -E "Compute VM .* started|\[compute-smoke\]" "$log"
+          grep -q "\[compute-smoke\] PASS" "$log"
+      - name: Upload server log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-log-${{ matrix.loader }}
+          path: java/${{ matrix.loader }}/run/logs/
+          if-no-files-found: ignore

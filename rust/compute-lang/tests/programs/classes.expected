@@ -1,0 +1,25 @@
+Vector(4, 6) Vector(8, 12) Vector(12, 18) Vector(-4, -6) True False 2 [4, 6] 6
+False True 2 2 [Vector(1, 1)] {'k': Vector(4, 6)} (Vector(4, 6),)
+Vector(4, 6) Vector(4, 6) Vector(4, 6) Vector(4, 6) Vector(4, 6)
+4 6 True 0
+generic says ... <Animal generic> True False Animal
+rex says woof! <Dog rex> True True Dog
+BIT SAYS WOOF! <Puppy bit> True True Puppy
+True False []
+212.0
+0.0 temperature temperature 32.0
+3 True False [2, 3] False True
+[O1, O2, O3] O1 O3 True True
+enter a
+enter b
+body a
+exit b None
+exit a None
+enter suppress
+exit suppress ValueError
+after suppressed
+enter propagate
+exit propagate KeyError
+caught KeyError('k')
+[3, 2, 1] [2, 1] 10
+['base', 'mixin']

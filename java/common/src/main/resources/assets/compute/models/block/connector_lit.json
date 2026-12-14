@@ -1,0 +1,7 @@
+{
+  "parent": "compute:block/connector",
+  "textures": {
+    "particle": "compute:block/connector_lit",
+    "plate": "compute:block/connector_lit"
+  }
+}

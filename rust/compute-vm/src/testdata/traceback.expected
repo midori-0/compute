@@ -1,0 +1,50 @@
+Traceback (most recent call last):
+  File "/traceback_test.py", line 25, in <module>
+    boom(6)
+  File "/traceback_test.py", line 21, in boom
+    boom(n - 1)
+  File "/traceback_test.py", line 21, in boom
+    boom(n - 1)
+  File "/traceback_test.py", line 21, in boom
+    boom(n - 1)
+  [Previous line repeated 3 more times]
+  File "/traceback_test.py", line 20, in boom
+    raise ValueError("deep")
+ValueError: deep
+Traceback (most recent call last):
+  File "/traceback_test.py", line 31, in <module>
+    raise KeyError("k")
+KeyError: 'k'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/traceback_test.py", line 33, in <module>
+    raise RuntimeError("while handling")
+RuntimeError: while handling
+Traceback (most recent call last):
+  File "/traceback_test.py", line 39, in <module>
+    raise ValueError("bad")
+ValueError: bad
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/traceback_test.py", line 41, in <module>
+    raise TypeError("caused") from e
+TypeError: caused
+Traceback (most recent call last):
+  File "/traceback_test.py", line 49, in <module>
+    raise KeyError("hidden") from None
+KeyError: 'hidden'
+1
+Traceback (most recent call last):
+  File "/traceback_test.py", line 55, in <module>
+    raise ValueError("last")
+ValueError: last
+ValueError: last
+Traceback (most recent call last):
+  File "/traceback_test.py", line 66, in <module>
+    raise Quiet
+Quiet
+NoneType: None

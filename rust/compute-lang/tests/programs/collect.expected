@@ -1,0 +1,19 @@
+45 50 0 3.5
+5.0 7.5
+[0, 1, 2, 3, 4] (0, 1, 2, 3) [] (0, 1, 4)
+6 16
+3
+10995116277760000
+True 5 [6, 7, 8, 9]
+False 4
+False True False True
+True True
+0 [] False True
+caught boom
+caught boom
+finally ran
+finally ran
+133 [0, 0, 1, 2, 10, 20, 100]
+[1, 5]
+ValueError generator already executing
+[0, 1, 2] [None, None, None]

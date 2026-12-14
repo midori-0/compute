@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "compute:block/computer_top",
+    "side": "compute:block/redstone_interface",
+    "front": "compute:block/redstone_interface"
+  }
+}

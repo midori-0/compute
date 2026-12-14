@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "compute:item/graphics_card_1"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "compute:level": 0.15
+      },
+      "model": "compute:item/graphics_card_2"
+    },
+    {
+      "predicate": {
+        "compute:level": 0.25
+      },
+      "model": "compute:item/graphics_card_3"
+    },
+    {
+      "predicate": {
+        "compute:level": 0.35
+      },
+      "model": "compute:item/graphics_card_4"
+    }
+  ]
+}

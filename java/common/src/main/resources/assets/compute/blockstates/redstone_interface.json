@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "compute:block/redstone_interface"
+    },
+    "facing=east": {
+      "model": "compute:block/redstone_interface",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "compute:block/redstone_interface",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "compute:block/redstone_interface",
+      "y": 270
+    }
+  }
+}

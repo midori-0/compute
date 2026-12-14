@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "compute:item/handheld_programmer"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "compute:has_disc": 1
+      },
+      "model": "compute:item/handheld_programmer_on"
+    }
+  ]
+}

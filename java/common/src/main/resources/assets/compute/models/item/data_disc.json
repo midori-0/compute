@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "compute:item/data_disc",
+    "layer1": "compute:item/data_disc_sticker"
+  }
+}

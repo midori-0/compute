@@ -1,0 +1,71 @@
+plugins {
+    id 'fabric-loom'
+}
+
+configurations {
+    commonJava { canBeResolved = true; canBeConsumed = false }
+    commonResources { canBeResolved = true; canBeConsumed = false }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    // Energy storage devices use Team Reborn Energy when a mod brings it; Compute doesn't
+    // need it. It is in development runs so the smoke test can check them.
+    modCompileOnly "teamreborn:energy:${team_reborn_energy_version}"
+    modLocalRuntime "teamreborn:energy:${team_reborn_energy_version}"
+
+    compileOnly project(':common')
+    compileOnly project(':bridge')
+    commonJava project(path: ':common', configuration: 'commonJava')
+    commonJava project(path: ':bridge', configuration: 'commonJava')
+    commonResources project(path: ':common', configuration: 'commonResources')
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/compute.accesswidener')
+    // The shared mixins' names, mapped for the remapped jar, which runs on intermediary names.
+    mixin { defaultRefmapName = 'compute.refmap.json' }
+    runs {
+        server {
+            runDir = 'run'
+        }
+        client {
+            runDir = 'run'
+        }
+        // Development check: COMPUTE_CLIENT_TEST=1 ./gradlew :fabric:runClientTest
+        // (needs a world named "test" in run-client-test/saves; headless, run it under
+        // xvfb-run -s "-screen 0 1920x1080x24"). A fixed window size keeps screenshots alike.
+        clientTest {
+            client()
+            runDir = 'run-client-test'
+            programArgs '--quickPlaySingleplayer', 'test', '--width', '1600', '--height', '900'
+        }
+    }
+}
+
+tasks.named('compileJava', JavaCompile) {
+    dependsOn configurations.commonJava
+    source configurations.commonJava
+}
+
+tasks.named('sourcesJar', Jar) {
+    dependsOn configurations.commonJava
+    from configurations.commonJava
+}
+
+processResources {
+    dependsOn configurations.commonResources
+    from configurations.commonResources
+    from(rootProject.nativesDir) { into 'natives' }
+
+    def props = [
+        mod_id: mod_id, mod_name: mod_name, version: project.version,
+        minecraft_version: minecraft_version, fabric_loader_version: fabric_loader_version,
+        fabric_api_version: fabric_api_version, java_version: java_version,
+    ]
+    inputs.properties props
+    filesMatching('fabric.mod.json') { expand props }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "Programmable computers, monitors, speakers and devices, powered by an out-of-process Rust VM.",
+  "license": "MIT",
+  "environment": "*",
+  "accessWidener": "compute.accesswidener",
+  "mixins": ["compute.mixins.json"],
+  "entrypoints": {
+    "main": ["io.github.midori0.compute.fabric.ComputeFabric"],
+    "client": ["io.github.midori0.compute.fabric.ComputeFabricClient"]
+  },
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "fabric-api": ">=${fabric_api_version}",
+    "minecraft": "${minecraft_version}",
+    "java": ">=${java_version}"
+  }
+}

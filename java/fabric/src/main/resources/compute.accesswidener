@@ -1,0 +1,3 @@
+accessWidener v2 named
+# Disc items pick their model per stack (DiscOverrides), which needs a subclass of ItemOverrides.
+accessible method net/minecraft/client/renderer/block/model/ItemOverrides <init> ()V

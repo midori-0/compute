@@ -1,0 +1,29 @@
+ok
+finally
+0.5
+error: division by zero
+finally
+None
+NotFound file not found file ('file not found',) True
+cleanup runs
+try
+loop 0
+finally 0
+finally 1
+loop 2
+finally 2
+outer caused by ValueError('inner')
+KeyError('during handling') ZeroDivisionError
+logging and re-raising
+re-raised: list index out of range
+[('lookup', 'KeyError'), ('lookup', 'IndexError'), ('other', 'ValueError'), ('other', 'AttributeError'), ('other', 'TypeError'), ('other', 'NameError'), ('lookup', 'IndexError')]
+bare class raised: ValueError() ()
+assert: math is broken
+gen value 1
+caught from generator
+StopIteration caught
+[0, 'f', 1, 'f', 2, 'f', 'f', 'outer']
+['inner finally', 'handled', 'outer finally']
+ValueError('x') KeyError('k') 'k' Exception() (1, 2)
+None True ZeroDivisionError
+False False

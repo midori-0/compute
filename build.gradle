@@ -1,0 +1,64 @@
+// Shared settings for every Java module, plus the task that builds the VM for this machine.
+
+def hostPlatform = {
+    def os = System.getProperty('os.name').toLowerCase(Locale.ROOT)
+    def arch = System.getProperty('os.arch').toLowerCase(Locale.ROOT)
+    def osId = os.startsWith('windows') ? 'windows' : (os.startsWith('mac') ? 'macos' : 'linux')
+    def archId = (arch in ['amd64', 'x86_64', 'x64']) ? 'x86_64' : ((arch in ['aarch64', 'arm64']) ? 'aarch64' : arch)
+    "$osId-$archId"
+}()
+def exeName = hostPlatform.startsWith('windows') ? 'compute-vm.exe' : 'compute-vm'
+
+ext {
+    // Native VM binaries are staged here as natives-out/<platform>/compute-vm[.exe].
+    nativesDir = layout.projectDirectory.dir('natives-out')
+    hostVmBinary = layout.projectDirectory.file("natives-out/$hostPlatform/$exeName")
+    // CI downloads binaries for every platform into natives-out instead of building them.
+    prebuiltNatives = providers.gradleProperty('compute.prebuiltNatives').isPresent()
+}
+
+def cargoBuild = tasks.register('cargoBuildHost', Exec) {
+    group = 'build'
+    description = 'Builds compute-vm for this machine and stages it in natives-out/.'
+    workingDir = file('rust')
+    commandLine 'cargo', 'build', '--release', '-p', 'compute-vm'
+    inputs.files(fileTree('rust') { exclude 'target/**', 'target-*/**', '**/__pycache__/**' })
+    outputs.file(hostVmBinary)
+    doLast {
+        copy {
+            from file("rust/target/release/$exeName")
+            into file("natives-out/$hostPlatform")
+        }
+    }
+}
+
+subprojects {
+    apply plugin: 'java'
+
+    group = rootProject.group
+    version = rootProject.mod_version
+    base { archivesName = "compute-${project.name}" }
+
+    java {
+        toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
+        withSourcesJar()
+    }
+
+    repositories {
+        mavenCentral()
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = java_version as int
+        options.compilerArgs.addAll(['-Xlint:unchecked,rawtypes,cast'])
+    }
+
+    // Loader jars bundle the VM binaries; build them first unless CI already provided them.
+    if (!rootProject.prebuiltNatives) {
+        tasks.matching { it.name == 'processResources' && project.name in ['fabric', 'neoforge'] }
+            .configureEach { dependsOn cargoBuild }
+        tasks.matching { it.name == 'test' && project.name in ['bridge', 'common'] }
+            .configureEach { dependsOn cargoBuild }
+    }
+}

@@ -1,0 +1,25 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+        maven { name = 'NeoForged'; url = 'https://maven.neoforged.net/releases' }
+    }
+    plugins {
+        id 'fabric-loom' version '1.11-SNAPSHOT'
+        id 'net.neoforged.moddev' version '2.0.148'
+    }
+}
+
+rootProject.name = 'compute'
+
+include 'bridge'
+project(':bridge').projectDir = file('java/bridge')
+
+// -Pcompute.bridgeOnly builds only the plain-Java bridge, which needs no Minecraft
+// repositories. Useful offline or when working only on the VM.
+if (!providers.gradleProperty('compute.bridgeOnly').isPresent()) {
+    ['common', 'fabric', 'neoforge'].each {
+        include it
+        project(":$it").projectDir = file("java/$it")
+    }
+}

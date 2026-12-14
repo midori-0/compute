@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,light=off": {
+      "model": "compute:block/disc_drive"
+    },
+    "facing=east,light=off": {
+      "model": "compute:block/disc_drive",
+      "y": 90
+    },
+    "facing=south,light=off": {
+      "model": "compute:block/disc_drive",
+      "y": 180
+    },
+    "facing=west,light=off": {
+      "model": "compute:block/disc_drive",
+      "y": 270
+    },
+    "facing=north,light=disc": {
+      "model": "compute:block/disc_drive_disc"
+    },
+    "facing=east,light=disc": {
+      "model": "compute:block/disc_drive_disc",
+      "y": 90
+    },
+    "facing=south,light=disc": {
+      "model": "compute:block/disc_drive_disc",
+      "y": 180
+    },
+    "facing=west,light=disc": {
+      "model": "compute:block/disc_drive_disc",
+      "y": 270
+    },
+    "facing=north,light=burning": {
+      "model": "compute:block/disc_drive_burning"
+    },
+    "facing=east,light=burning": {
+      "model": "compute:block/disc_drive_burning",
+      "y": 90
+    },
+    "facing=south,light=burning": {
+      "model": "compute:block/disc_drive_burning",
+      "y": 180
+    },
+    "facing=west,light=burning": {
+      "model": "compute:block/disc_drive_burning",
+      "y": 270
+    }
+  }
+}
