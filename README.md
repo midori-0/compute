@@ -31,6 +31,16 @@ for e in events():
 
 See [docs/computepy.md](docs/computepy.md) for the language and API reference, and [docs/examples/demo.py](docs/examples/demo.py) for a larger example.
 
+## Benchmarks
+
+<p align="center">
+  <img src="docs/benchmarks.png" alt="ComputePy VM benchmarks compared against Lua 5.5.1 and CPython 3.15.2" width="760">
+</p>
+
+ComputePy runs as a non-JIT bytecode interpreter with per-computer memory caps and instruction-budget preemption so one script cannot stall a server. Across the seven workloads in [`rust/compute-lang/benches`](rust/compute-lang/benches) (median of 5 runs), it averages **2.78× faster than CPython 3.15.2** and **1.79× faster than Lua 5.5.1**, using NaN-boxed 64-bit values, register bytecode with inline caches, and fixed-layout class instances.
+
+Numbers vary by CPU; run `python3 rust/compute-lang/benches/run.py` to measure on your own machine.
+
 ## Building
 
 Requires **JDK 21** and **Rust 1.95+**.
@@ -56,6 +66,9 @@ cd rust && cargo test --release
 
 # Run a ComputePy script standalone from the command line
 cd rust && cargo run --release -p compute-lang --bin computepy -- program.py
+
+# VM benchmarks against local CPython and Lua installations
+python3 rust/compute-lang/benches/run.py
 
 # Java bridge tests and IPC latency benchmark (no Minecraft download required)
 ./gradlew -Pcompute.bridgeOnly :bridge:test
